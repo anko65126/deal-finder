@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealLedger — Black Friday deals, checked</title>
+<meta name="description" content="A Black Friday deal finder where every price was read at the store or in a named deals guide, with the check time, the source and an honest verdict on every deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <div class="brand">
+      <span class="brand-mark">DL</span>
+      <div>
+        <h1>DealLedger</h1>
+        <p class="tagline">Black Friday deals that were actually checked — price, source and verdict on every card.</p>
+      </div>
+    </div>
+    <p class="stamp">Prices checked<br><strong>Nov 28, 2026 · 12:40 UTC</strong></p>
+  </div>
+</header>
+
+<section class="controls" id="controls" aria-label="Deal filters">
+  <div class="controls-inner">
+    <label class="search-label">
+      <span class="visually-hidden">Search deals</span>
+      <input type="search" id="q" placeholder="Search products, brands, stores…" autocomplete="off">
+    </label>
+    <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+    <div class="selects">
+      <label>Store
+        <select id="store">
+          <option value="">All stores</option>
+        </select>
+      </label>
+      <label>Discount
+        <select id="min">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="score">Best first</option>
+          <option value="pct">Biggest % off</option>
+          <option value="save">Biggest $ saved</option>
+          <option value="priceAsc">Price: low to high</option>
+          <option value="priceDesc">Price: high to low</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="trueOnly"> True deals only
+      </label>
+      <button type="button" id="clear" class="btn btn-clear">Clear filters</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+</section>
+
+<main id="app" class="app"></main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <h2>How this board is kept honest</h2>
+    <p>Each price was read on Nov 28, 2026 at the store named on the card, or in the deals guide named as its source. “Usual price” is the store’s own comparison or list price, and the discount is computed from those two numbers. Verdicts follow one rule, applied in code: a <strong>True deal</strong> is 40% or more off, or a price a tracker called an all-time low; a <strong>Solid deal</strong> is 20–39% off; anything under 20% is labelled a <strong>Modest cut</strong>, however loudly it is advertised. Sources consulted include the stores’ own product pages and the Black Friday guides of 9to5Toys, The Verge, DealNews, MacRumors and The Shortcut. Black Friday prices move fast — the store page is always the final word.</p>
+    <p class="foot-note">DealLedger is a hand-checked snapshot from Black Friday 2026, not a live price tracker.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
